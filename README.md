@@ -80,7 +80,7 @@ The **serverless edge computing market** is estimated at **~$15–20B ARR (2024)
 
 ## Open-Source GitHub Projects 💻
 
-| Project | ⭐ Stars | Description |
+| Project | ⭐ GitHub_Stars | Description |
 |---------|--------|-------------|
 | **[Node.js](https://github.com/nodejs/node)** | [![Stars](https://img.shields.io/github/stars/nodejs/node?style=social&color=white)](https://github.com/nodejs/node/stargazers) | The JavaScript runtime underlying AWS Lambda, Vercel Functions, Netlify Functions, and many others. Open-source (MIT). The runtime is open; the FaaS orchestration and edge distribution are not. |
 | **[Deno](https://github.com/denoland/deno)** | [![Stars](https://img.shields.io/github/stars/denoland/deno?style=social&color=white)](https://github.com/denoland/deno/stargazers) | The open-source runtime (MIT) powering Deno Deploy. Secure by default, TypeScript-native, and V8-based. Self-hosting Deno gives you the runtime, but **not** the global edge network, scale-to-zero orchestration, or built-in KV/storage that Deno Deploy provides. |
@@ -95,8 +95,8 @@ The **serverless edge computing market** is estimated at **~$15–20B ARR (2024)
 | **[Nuclio](https://github.com/nuclio/nuclio)** | [![Stars](https://img.shields.io/github/stars/nuclio/nuclio?style=social&color=white)](https://github.com/nuclio/nuclio/stargazers) | High-performance serverless framework (Apache-2.0) for data, I/O, and ML workloads. Claims 10–100× faster through real-time function deployment and low-overhead execution. Runs on Kubernetes, Docker, and edge devices. |
 | **[wasmCloud](https://github.com/wasmcloud/wasmcloud)** | [![Stars](https://img.shields.io/github/stars/wasmcloud/wasmcloud?style=social&color=white)](https://github.com/wasmcloud/wasmcloud/stargazers) | WebAssembly-native application runtime (Apache-2.0) for building distributed, portable, and secure applications. CNCF Sandbox project. |
 
-> **Sorting**: By GitHub stars (descending). Star counts fetched Dec 2026.  
-> **Additional Strong Open-Source Options** (lower star count or deprecated):  
+> **Sorting**: By GitHub_Stars (descending). Stars_Counts fetched Dec 2026.  
+> **Additional Strong Open-Source Options** (lower Stars_Count or deprecated):  
 > - **Kubeless** — Deprecated Kubernetes-native FaaS; included for historical reference only.  
 > - **OpenWhisk (Apache)** — Less actively developed than OpenFaaS or Knative.
 
