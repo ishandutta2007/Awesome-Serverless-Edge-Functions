@@ -1,0 +1,202 @@
+<svg width="1200" height="300" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradient backgrounds -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a"/>
+      <stop offset="50%" style="stop-color:#1e1b4b"/>
+      <stop offset="100%" style="stop-color:#0f172a"/>
+    </linearGradient>
+    
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#06b6d4"/>
+      <stop offset="50%" style="stop-color:#a855f7"/>
+      <stop offset="100%" style="stop-color:#22d3ee"/>
+    </linearGradient>
+    
+    <linearGradient id="subtitleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#64748b"/>
+      <stop offset="100%" style="stop-color:#94a3b8"/>
+    </linearGradient>
+
+    <!-- Animated glow for title -->
+    <filter id="titleGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Floating particles animation -->
+    <style>
+      @keyframes float {
+        0%, 100% { transform: translateY(0) translateX(0); opacity: 0.6; }
+        25% { transform: translateY(-15px) translateX(10px); opacity: 1; }
+        50% { transform: translateY(-5px) translateX(-5px); opacity: 0.8; }
+        75% { transform: translateY(-20px) translateX(5px); opacity: 0.9; }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 0.4; r: 2; }
+        50% { opacity: 0.9; r: 4; }
+      }
+      @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+      }
+      @keyframes networkPulse {
+        0%, 100% { opacity: 0.3; stroke-width: 1; }
+        50% { opacity: 0.8; stroke-width: 2; }
+      }
+      
+      .particle { animation: float 8s ease-in-out infinite; }
+      .pulse-circle { animation: pulse 3s ease-in-out infinite; }
+      .rotating { animation: rotate 20s linear infinite; transform-origin: center; }
+      .shimmer { animation: shimmer 3s ease-in-out infinite; }
+      .network-line { animation: networkPulse 4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="300" fill="url(#bgGradient)"/>
+  
+  <!-- Subtle grid pattern -->
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(99,102,241,0.05)" stroke-width="0.5"/>
+  </pattern>
+  <rect width="1200" height="300" fill="url(#grid)"/>
+
+  <!-- Animated network mesh background -->
+  <g class="rotating" style="transform-origin: 600px 150px;">
+    <g opacity="0.15">
+      <!-- Hexagon grid -->
+      <g fill="none" stroke="#06b6d4" stroke-width="0.5">
+        <polygon points="600,50 700,100 700,200 600,250 500,200 500,100" class="network-line" style="animation-delay: 0s;"/>
+        <polygon points="450,80 520,115 520,185 450,220 380,185 380,115" class="network-line" style="animation-delay: 1s;"/>
+        <polygon points="750,80 820,115 820,185 750,220 680,185 680,115" class="network-line" style="animation-delay: 2s;"/>
+        <polygon points="600,170 700,220 700,320 600,370 500,320 500,220" class="network-line" style="animation-delay: 1.5s;"/>
+        <polygon points="300,140 370,175 370,245 300,280 230,245 230,175" class="network-line" style="animation-delay: 0.5s;"/>
+        <polygon points="900,140 970,175 970,245 900,280 830,245 830,175" class="network-line" style="animation-delay: 2.5s;"/>
+      </g>
+      
+      <!-- Connection lines -->
+      <g stroke="#a855f7" stroke-width="0.8" opacity="0.2">
+        <line x1="600" y1="50" x2="450" y2="80" class="network-line" style="animation-delay: 0.3s;"/>
+        <line x1="600" y1="50" x2="750" y2="80" class="network-line" style="animation-delay: 1.3s;"/>
+        <line x1="450" y1="220" x2="300" y2="280" class="network-line" style="animation-delay: 2.3s;"/>
+        <line x1="750" y1="220" x2="900" y2="280" class="network-line" style="animation-delay: 0.8s;"/>
+        <line x1="600" y1="250" x2="600" y2="370" class="network-line" style="animation-delay: 1.8s;"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Floating particles -->
+  <g fill="none">
+    <circle class="particle pulse-circle" cx="150" cy="80" r="3" fill="#06b6d4" style="animation-delay: 0s;"/>
+    <circle class="particle pulse-circle" cx="1050" cy="60" r="2" fill="#a855f7" style="animation-delay: 1s;"/>
+    <circle class="particle pulse-circle" cx="200" cy="240" r="4" fill="#22d3ee" style="animation-delay: 2s;"/>
+    <circle class="particle pulse-circle" cx="1000" cy="260" r="2" fill="#fbbf24" style="animation-delay: 3s;"/>
+    <circle class="particle pulse-circle" cx="400" cy="40" r="3" fill="#34d399" style="animation-delay: 1.5s;"/>
+    <circle class="particle pulse-circle" cx="800" cy="30" r="2" fill="#f472b6" style="animation-delay: 2.5s;"/>
+    <circle class="particle pulse-circle" cx="300" cy="280" r="3" fill="#60a5fa" style="animation-delay: 0.5s;"/>
+    <circle class="particle pulse-circle" cx="900" cy="280" r="2" fill="#a78bfa" style="animation-delay: 3.5s;"/>
+  </g>
+
+  <!-- Decorative geometric shapes -->
+  <g opacity="0.1" class="rotating" style="transform-origin: 600px 150px;">
+    <polygon points="600,20 620,60 660,60 630,85 640,125 600,105 560,125 570,85 540,60 580,60" fill="#06b6d4"/>
+    <polygon points="200,120 215,145 240,145 220,160 225,185 200,170 175,185 180,160 160,145 185,145" fill="#a855f7"/>
+    <polygon points="1000,120 1015,145 1040,145 1020,160 1025,185 1000,170 975,185 980,160 960,145 985,145" fill="#22d3ee"/>
+    <polygon points="600,250 615,275 640,275 620,290 625,315 600,300 575,315 580,290 560,275 585,275" fill="#fbbf24"/>
+  </g>
+
+  <!-- Subtle shimmer line across top -->
+  <rect x="0" y="0" width="1200" height="3" fill="url(#textGradient)" opacity="0.3">
+    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="4s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Main Title - kept in foreground -->
+  <text x="600" y="135" 
+        font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="48" 
+        font-weight="800" 
+        text-anchor="middle" 
+        fill="url(#textGradient)"
+        filter="url(#titleGlow)"
+        style="paint-order: stroke fill; stroke: rgba(15,23,42,0.8); stroke-width: 0.5px;">
+    Awesome Serverless Edge Functions
+  </text>
+
+  <!-- Subtitle - kept in foreground -->
+  <text x="600" y="185" 
+        font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="20" 
+        font-weight="400" 
+        text-anchor="middle" 
+        fill="url(#subtitleGradient)"
+        style="paint-order: stroke fill; stroke: rgba(15,23,42,0.8); stroke-width: 0.5px;">
+    Curated SaaS &amp; Open-Source Platforms for Edge Compute, FaaS &amp; Self-Hosted Runtimes
+  </text>
+
+  <!-- Bottom accent line with shimmer -->
+  <g>
+    <line x1="400" y1="220" x2="800" y2="220" stroke="url(#textGradient)" stroke-width="2" opacity="0.5">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
+    </line>
+    <line x1="500" y1="223" x2="700" y2="223" stroke="#06b6d4" stroke-width="1" opacity="0.3" class="shimmer"/>
+  </g>
+
+  <!-- Corner decorative elements -->
+  <g opacity="0.15">
+    <!-- Top-left corner -->
+    <path d="M 50 50 L 150 50 M 50 50 L 50 150" stroke="#06b6d4" stroke-width="2" fill="none" stroke-linecap="round">
+      <animate attributeName="stroke-dasharray" values="0,100;100,0;0,100" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <!-- Top-right corner -->
+    <path d="M 1150 50 L 1050 50 M 1150 50 L 1150 150" stroke="#a855f7" stroke-width="2" fill="none" stroke-linecap="round">
+      <animate attributeName="stroke-dasharray" values="0,100;100,0;0,100" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <!-- Bottom-left corner -->
+    <path d="M 50 250 L 150 250 M 50 250 L 50 150" stroke="#22d3ee" stroke-width="2" fill="none" stroke-linecap="round">
+      <animate attributeName="stroke-dasharray" values="0,100;100,0;0,100" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <!-- Bottom-right corner -->
+    <path d="M 1150 250 L 1050 250 M 1150 250 L 1150 150" stroke="#fbbf24" stroke-width="2" fill="none" stroke-linecap="round">
+      <animate attributeName="stroke-dasharray" values="0,100;100,0;0,100" dur="4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Small floating indicator dots near title -->
+  <g>
+    <circle cx="380" cy="120" r="4" fill="#06b6d4" opacity="0.7">
+      <animate attributeName="cy" values="120;115;120" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="820" cy="120" r="4" fill="#a855f7" opacity="0.7">
+      <animate attributeName="cy" values="120;115;120" dur="2s" repeatCount="indefinite" begin="1s"/>
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite" begin="1s"/>
+    </circle>
+    <circle cx="380" cy="150" r="3" fill="#22d3ee" opacity="0.5">
+      <animate attributeName="cy" values="150;145;150" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="820" cy="150" r="3" fill="#fbbf24" opacity="0.5">
+      <animate attributeName="cy" values="150;145;150" dur="2.5s" repeatCount="indefinite" begin="1.5s"/>
+    </circle>
+  </g>
+
+  <!-- Version/date badge -->
+  <g>
+    <rect x="520" y="235" width="160" height="28" rx="14" fill="rgba(15,23,42,0.6)" stroke="rgba(6,182,212,0.3)" stroke-width="1"/>
+    <text x="600" y="255" 
+          font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+          font-size="13" 
+          font-weight="500" 
+          text-anchor="middle" 
+          fill="#94a3b8">
+      Updated: December 2026
+    </text>
+  </g>
+</svg>
